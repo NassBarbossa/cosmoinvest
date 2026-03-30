@@ -54,6 +54,24 @@ const planetStyles = {
     `,
     boxShadow: '0 0 35px rgba(56, 189, 248, 0.4), inset -8px -6px 20px rgba(0,0,0,0.5), inset 4px 4px 15px rgba(200,240,255,0.2)',
   },
+  techcode: {
+    background: `
+      radial-gradient(circle at 35% 30%, #67e8f9 0%, transparent 35%),
+      radial-gradient(circle at 60% 55%, #0891b2 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, #06b6d4 0%, #0e7490 45%, #164e63 100%)
+    `,
+    boxShadow: '0 0 30px rgba(6, 182, 212, 0.5), inset -8px -6px 20px rgba(0,0,0,0.5), inset 4px 4px 15px rgba(200,255,255,0.2)',
+    circuits: true,
+  },
+  vibecoding: {
+    background: `
+      radial-gradient(circle at 30% 30%, #c4b5fd 0%, transparent 35%),
+      radial-gradient(circle at 65% 55%, #7c3aed 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, #8b5cf6 0%, #6d28d9 45%, #4c1d95 100%)
+    `,
+    boxShadow: '0 0 35px rgba(139, 92, 246, 0.5), inset -8px -6px 20px rgba(0,0,0,0.5), inset 4px 4px 15px rgba(220,200,255,0.25)',
+    sparkles: true,
+  },
 };
 
 export default function Planet({ planetId, size = 80, isCompleted, isUnlocked }) {
@@ -126,6 +144,87 @@ export default function Planet({ planetId, size = 80, isCompleted, isUnlocked })
               borderRadius: '50%',
               background: 'rgba(0,0,0,0.12)',
               boxShadow: 'inset 1px 1px 2px rgba(0,0,0,0.15)',
+            }} />
+          </>
+        )}
+
+        {/* Techcode circuit lines */}
+        {style.circuits && (
+          <>
+            <div style={{
+              position: 'absolute',
+              top: '20%',
+              left: '25%',
+              width: size * 0.5,
+              height: '1px',
+              background: 'rgba(103, 232, 249, 0.4)',
+              boxShadow: '0 0 4px rgba(103, 232, 249, 0.3)',
+            }} />
+            <div style={{
+              position: 'absolute',
+              top: '20%',
+              right: '25%',
+              width: '1px',
+              height: size * 0.3,
+              background: 'rgba(103, 232, 249, 0.4)',
+              boxShadow: '0 0 4px rgba(103, 232, 249, 0.3)',
+            }} />
+            <div style={{
+              position: 'absolute',
+              top: '50%',
+              left: '15%',
+              width: size * 0.35,
+              height: '1px',
+              background: 'rgba(103, 232, 249, 0.3)',
+            }} />
+            <div style={{
+              position: 'absolute',
+              top: '40%',
+              left: '45%',
+              width: size * 0.06,
+              height: size * 0.06,
+              borderRadius: '50%',
+              background: 'rgba(103, 232, 249, 0.5)',
+              boxShadow: '0 0 6px rgba(103, 232, 249, 0.4)',
+            }} />
+          </>
+        )}
+
+        {/* Vibecoding sparkles */}
+        {style.sparkles && (
+          <>
+            <div style={{
+              position: 'absolute',
+              top: '20%',
+              left: '30%',
+              width: size * 0.05,
+              height: size * 0.05,
+              background: 'rgba(196, 181, 253, 0.8)',
+              borderRadius: '50%',
+              boxShadow: '0 0 8px rgba(196, 181, 253, 0.6)',
+              animation: 'twinkle 2s ease-in-out infinite',
+            }} />
+            <div style={{
+              position: 'absolute',
+              top: '55%',
+              left: '65%',
+              width: size * 0.04,
+              height: size * 0.04,
+              background: 'rgba(196, 181, 253, 0.7)',
+              borderRadius: '50%',
+              boxShadow: '0 0 6px rgba(196, 181, 253, 0.5)',
+              animation: 'twinkle 2.5s ease-in-out infinite 0.5s',
+            }} />
+            <div style={{
+              position: 'absolute',
+              top: '35%',
+              left: '60%',
+              width: size * 0.06,
+              height: size * 0.06,
+              background: 'rgba(167, 139, 250, 0.6)',
+              borderRadius: '50%',
+              boxShadow: '0 0 10px rgba(167, 139, 250, 0.4)',
+              animation: 'twinkle 3s ease-in-out infinite 1s',
             }} />
           </>
         )}

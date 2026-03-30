@@ -271,7 +271,124 @@ export const planets = [
         }
       ]
     }
-  }
+  },
+  {
+    id: 'techcode',
+    name: 'Techno',
+    title: "Le Code et l'IA",
+    type: 'quiz',
+    badge: "Explorateur Digital",
+    badgeDesc: "Tu comprends les bases du code et de l'intelligence artificielle",
+    badgeEmoji: '💻',
+    color: '#06b6d4',
+    position: { x: 35, y: 80 },
+    questions: [
+      {
+        question: "C'est quoi un algorithme ?",
+        options: [
+          "Un robot qui parle",
+          "Une suite d'instructions pour résoudre un problème",
+          "Un jeu vidéo",
+          "Un type d'ordinateur"
+        ],
+        correct: 1,
+        explanation: "Un algorithme, c'est comme une recette de cuisine : des étapes à suivre dans l'ordre pour arriver au résultat !"
+      },
+      {
+        question: "Que fait une intelligence artificielle quand elle 'apprend' ?",
+        options: [
+          "Elle va à l'école",
+          "Elle regarde des milliers d'exemples pour trouver des patterns",
+          "Elle copie les humains",
+          "Elle lit des livres"
+        ],
+        correct: 1,
+        explanation: "L'IA apprend en analysant énormément d'exemples, un peu comme toi quand tu vois plein de chats et que tu apprends à reconnaître un chat !"
+      },
+      {
+        question: "C'est quoi une ligne de code ?",
+        options: [
+          "Un dessin sur l'écran",
+          "Une instruction que l'ordinateur comprend et exécute",
+          "Un fil électrique",
+          "Un message secret"
+        ],
+        correct: 1,
+        explanation: "Le code, c'est le langage qu'on utilise pour parler aux ordinateurs et leur dire quoi faire !"
+      },
+      {
+        question: "Le 'vibecoding', c'est quoi ?",
+        options: [
+          "Coder en dansant",
+          "Demander à une IA de créer une app en lui expliquant ce qu'on veut",
+          "Un jeu vidéo de programmation",
+          "Écrire du code très vite"
+        ],
+        correct: 1,
+        explanation: "Le vibecoding, c'est expliquer à une IA ce que tu veux créer, et elle écrit le code pour toi. C'est comme avoir un super-assistant programmeur !"
+      },
+      {
+        question: "Avec le code, on peut créer...",
+        options: [
+          "Seulement des jeux vidéo",
+          "Des apps, des sites web, des robots, des jeux, et plein d'autres choses !",
+          "Seulement des sites internet",
+          "Rien d'utile"
+        ],
+        correct: 1,
+        explanation: "Le code est partout ! Dans ton téléphone, dans les voitures, dans les fusées... Apprendre à coder, c'est apprendre à créer le futur !"
+      }
+    ]
+  },
+  {
+    id: 'vibecoding',
+    name: 'VibeCoding',
+    title: "Crée ta première app !",
+    type: 'simulation',
+    badge: "Créateur du Futur",
+    badgeDesc: "Tu as créé ta première application avec le vibecoding",
+    badgeEmoji: '✨',
+    color: '#8b5cf6',
+    position: { x: 55, y: 75 },
+    scenario: {
+      name: "Mon Aventure Vibecoding",
+      description: "Tu vas créer ta propre application en faisant des choix créatifs ! Chaque décision compte.",
+      initialBudget: 100,
+      rounds: 3,
+      choices: [
+        {
+          round: 1,
+          title: "Étape 1 — Choisis ton projet",
+          description: "Tu as 100 points de créativité. Quel type d'app veux-tu créer ?",
+          options: [
+            { label: "🎮 Un jeu éducatif — amusant et utile", invest: 30, riskLow: 1.3, riskHigh: 1.8, lossChance: 0.1 },
+            { label: "🌍 Une app pour aider la planète — ambitieux !", invest: 50, riskLow: 1.1, riskHigh: 2.5, lossChance: 0.25 },
+            { label: "🤖 Un assistant IA — futuriste !", invest: 70, riskLow: 0.8, riskHigh: 3.0, lossChance: 0.35 }
+          ]
+        },
+        {
+          round: 2,
+          title: "Étape 2 — Choisis tes features",
+          description: "Ton app prend forme ! Quelles fonctionnalités ajouter ?",
+          options: [
+            { label: "📱 Design simple et beau — facile à utiliser", invest: 20, riskLow: 1.3, riskHigh: 1.6, lossChance: 0.05 },
+            { label: "🎨 Animations et effets — pour impressionner", invest: 40, riskLow: 1.0, riskHigh: 2.2, lossChance: 0.2 },
+            { label: "🧠 Intelligence artificielle — la totale !", invest: 60, riskLow: 0.7, riskHigh: 3.0, lossChance: 0.4 }
+          ]
+        },
+        {
+          round: 3,
+          title: "Étape 3 — Lance ton app !",
+          description: "C'est le moment de montrer ton app au monde ! Comment tu la lances ?",
+          options: [
+            { label: "👨‍👩‍👧‍👦 Je la montre à ma famille d'abord — prudent", invest: 10, riskLow: 1.2, riskHigh: 1.5, lossChance: 0.05 },
+            { label: "📲 Je la partage avec ma classe — ambitieux", invest: 30, riskLow: 1.1, riskHigh: 2.5, lossChance: 0.15 },
+            { label: "🌐 Je la publie en ligne pour tout le monde — audacieux !", invest: 50, riskLow: 0.5, riskHigh: 3.5, lossChance: 0.4 }
+          ]
+        }
+      ]
+    }
+  },
 ];
 
 export const ultimateBadge = {

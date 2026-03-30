@@ -9,12 +9,13 @@ export default function SolarMap({ progress, onSelectPlanet }) {
       minHeight: '100vh',
       position: 'relative',
       zIndex: 1,
-      padding: '2rem',
+      padding: '2rem 1rem',
     }}>
+      {/* Header */}
       <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
         <h2 style={{
           fontFamily: "'Space Mono', monospace",
-          fontSize: 'clamp(1.3rem, 4vw, 2rem)',
+          fontSize: 'clamp(1.2rem, 4vw, 2rem)',
           background: 'linear-gradient(135deg, var(--nebula-purple), var(--nebula-blue))',
           WebkitBackgroundClip: 'text',
           WebkitTextFillColor: 'transparent',
@@ -42,13 +43,13 @@ export default function SolarMap({ progress, onSelectPlanet }) {
         </p>
       </div>
 
-      <div style={{
+      {/* Desktop: Visual map with SVG paths */}
+      <div className="solar-map-visual" style={{
         position: 'relative',
         maxWidth: '900px',
         margin: '0 auto',
         minHeight: '500px',
       }}>
-        {/* Path connecting planets */}
         <svg style={{
           position: 'absolute',
           top: 0,
@@ -85,7 +86,7 @@ export default function SolarMap({ progress, onSelectPlanet }) {
           const isUnlocked = index === 0 || progress[planets[index - 1].id]?.completed;
           const isCompleted = progress[planet.id]?.completed;
           const stars = progress[planet.id]?.stars || 0;
-          const planetSize = planet.id === 'jupiter' ? 110 : planet.id === 'saturne' ? 95 : planet.id === 'neptune' ? 90 : 80;
+          const planetSize = planet.id === 'jupiter' ? 110 : planet.id === 'saturne' ? 95 : planet.id === 'neptune' ? 90 : planet.id === 'vibecoding' ? 100 : planet.id === 'techcode' ? 85 : 80;
 
           return (
             <button
@@ -143,7 +144,7 @@ export default function SolarMap({ progress, onSelectPlanet }) {
         })}
       </div>
 
-      {/* Planet details below map */}
+      {/* Planet details list (always visible, primary on mobile) */}
       <div style={{
         maxWidth: '700px',
         margin: '2rem auto 0',
@@ -155,7 +156,7 @@ export default function SolarMap({ progress, onSelectPlanet }) {
           const isCompleted = progress[planet.id]?.completed;
 
           return (
-            <div key={planet.id} style={{
+            <button key={planet.id} style={{
               display: 'flex',
               alignItems: 'center',
               gap: '1rem',
@@ -166,8 +167,13 @@ export default function SolarMap({ progress, onSelectPlanet }) {
               opacity: isUnlocked ? 1 : 0.4,
               cursor: isUnlocked ? 'pointer' : 'default',
               transition: 'all 0.3s',
+              width: '100%',
+              textAlign: 'left',
+              color: 'var(--star-white)',
+              minHeight: '60px',
             }}
             onClick={() => isUnlocked && onSelectPlanet(planet)}
+            disabled={!isUnlocked}
             >
               <div style={{ flexShrink: 0 }}>
                 <Planet
@@ -177,7 +183,7 @@ export default function SolarMap({ progress, onSelectPlanet }) {
                   isUnlocked={isUnlocked}
                 />
               </div>
-              <div style={{ flex: 1 }}>
+              <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontWeight: 600, fontSize: '0.95rem' }}>
                   {planet.name} — {planet.title}
                 </div>
@@ -186,11 +192,11 @@ export default function SolarMap({ progress, onSelectPlanet }) {
                 </div>
               </div>
               {isCompleted && (
-                <span style={{ fontSize: '0.8rem' }}>
+                <span style={{ fontSize: '0.8rem', flexShrink: 0 }}>
                   {'⭐'.repeat(progress[planet.id]?.stars || 0)}
                 </span>
               )}
-            </div>
+            </button>
           );
         })}
       </div>

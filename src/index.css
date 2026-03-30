@@ -92,3 +92,24 @@ button {
   0%, 100% { box-shadow: 0 0 20px rgba(167, 139, 250, 0.3); }
   50% { box-shadow: 0 0 40px rgba(167, 139, 250, 0.6); }
 }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .solar-map-container {
+    min-height: auto !important;
+  }
+
+  .solar-map-visual {
+    display: none !important;
+  }
+
+  .solar-map-list {
+    display: grid !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .solar-map-list-mobile {
+    display: none !important;
+  }
+}
